@@ -50,6 +50,9 @@ public class User {
         updatedAt = LocalDateTime.now();
     }
 
+    @Column(nullable = false)
+    private String location;
+
     @PreUpdate
     public void onUpdate() {
         updatedAt = LocalDateTime.now();

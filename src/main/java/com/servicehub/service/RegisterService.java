@@ -36,6 +36,7 @@ public class RegisterService {
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .phone(request.getPhone())
+                .location(request.getLocation())
                 .role(Role.CUSTOMER)
                 .enabled(true)
                 .build();

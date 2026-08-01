@@ -13,7 +13,7 @@ public class CreateBookingRequest {
     @NotNull(message = "Worker ID is required")
     private Long workerId;
 
-    @NotNull(message = "Service date is required")
+    @NotNull(message = "Service date is requAired")
     @FutureOrPresent(message = "Service date cannot be in the past")
     private LocalDate serviceDate;
 

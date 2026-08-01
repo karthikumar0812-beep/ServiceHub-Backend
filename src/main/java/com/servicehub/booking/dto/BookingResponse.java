@@ -15,13 +15,18 @@ public class BookingResponse {
 
     private Long bookingId;
 
+
     // Customer Details
     private Long customerId;
     private String customerName;
+    private String customerPhone;
+
 
     // Worker Details
     private Long workerId;
     private String workerName;
+    private String workerPhone;
+
 
     // Booking Details
     private Double hourlyRate;
@@ -29,9 +34,15 @@ public class BookingResponse {
     private String address;
     private String description;
 
+
     // Status
     private BookingStatus status;
 
+
     // Created Time
     private LocalDateTime createdAt;
+
+    private String serviceOtp;
+
+    private Boolean rated;
 }

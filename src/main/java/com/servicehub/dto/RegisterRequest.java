@@ -24,4 +24,7 @@ public class RegisterRequest {
             message = "Invalid phone number"
     )
     private String phone;
+
+    @NotBlank(message = "Location is required")
+    private String location;
 }

@@ -60,4 +60,20 @@ public class Booking {
     @Builder.Default
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
+
+
+    // Service OTP shared by customer
+    @Column(length = 6)
+    private String serviceOtp;
+
+
+    // OTP verification status
+    @Builder.Default
+    @Column(nullable = false)
+    private Boolean otpVerified = false;
+
+    @Column(nullable = false)
+    private Double totalAmount;
+
+    private LocalDateTime completedAt;
 }

@@ -18,6 +18,7 @@ public class Worker {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+
     // Basic Information
     @Column(nullable = false)
     private String name;
@@ -34,18 +35,40 @@ public class Worker {
     @Column(nullable = false)
     private String location;
 
+
     @Builder.Default
     @Column(nullable = false)
     private Boolean verified = false;
 
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
 
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @OneToOne(mappedBy = "worker", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+
+    @Builder.Default
+    @Column(nullable = false)
+    private Double earnings = 0.0;
+
+
+    @Builder.Default
+    @Column(nullable = false)
+    private Integer totalServicesCompleted = 0;
+
+
+
+    // Worker profile details
+    @OneToOne(
+            mappedBy = "worker",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY
+    )
     private WorkerProfile profile;
+
+
 
     @PrePersist
     public void onCreate() {
@@ -53,8 +76,10 @@ public class Worker {
         updatedAt = LocalDateTime.now();
     }
 
+
     @PreUpdate
     public void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
 }

@@ -1,6 +1,8 @@
 package com.servicehub.worker.controller;
 
+import com.servicehub.worker.dto.ServiceProfileResponse;
 import com.servicehub.worker.dto.UpdateWorkerProfileRequest;
+import com.servicehub.worker.dto.WorkerProfileResponse;
 import com.servicehub.worker.entity.WorkerProfile;
 import com.servicehub.worker.service.WorkerProfileService;
 import jakarta.validation.Valid;
@@ -12,19 +14,19 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/worker/profile")
+@RequestMapping("/api/worker")
 @RequiredArgsConstructor
 public class WorkerProfileController {
 
     private final WorkerProfileService workerProfileService;
 
     // Create or Update Worker Profile
-    @PutMapping
-    public ResponseEntity<WorkerProfile> updateProfile(
+    @PutMapping("/edit-service-profile")
+    public ResponseEntity<ServiceProfileResponse> updateProfile(
             @AuthenticationPrincipal UserDetails userDetails,
             @Valid @RequestBody UpdateWorkerProfileRequest request) {
 
-        WorkerProfile profile = workerProfileService.updateProfile(
+        ServiceProfileResponse profile = workerProfileService.updateProfile(
                 userDetails.getUsername(),
                 request
         );
@@ -33,14 +35,29 @@ public class WorkerProfileController {
     }
 
     // Get Logged-in Worker's Profile
-    @GetMapping
-    public ResponseEntity<WorkerProfile> getProfile(
+    @GetMapping("/serviceprofile")
+    public ResponseEntity<ServiceProfileResponse> getServiceProfile(
             @AuthenticationPrincipal UserDetails userDetails) {
 
-        WorkerProfile profile = workerProfileService.getProfile(
+        ServiceProfileResponse profile = workerProfileService.getServiceProfile(
                 userDetails.getUsername()
         );
 
         return ResponseEntity.ok(profile);
     }
+
+    // Get Logged-in Worker's Personal Profile
+    @GetMapping("/profile")
+    public ResponseEntity<WorkerProfileResponse> getWorkerProfile(
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+        WorkerProfileResponse profile =
+                workerProfileService.getWorkerProfile(
+                        userDetails.getUsername()
+                );
+
+        return ResponseEntity.ok(profile);
+    }
+
+
 }
